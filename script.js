@@ -1,4 +1,3 @@
-
 const D={
  name:"Hameesha Kumodhi Rajapura",first:"Kumodhi",
  headline:["Think.","Create.","Developer."],
