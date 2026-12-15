@@ -1,6 +1,7 @@
+/* ========== EDIT YOUR DETAILS HERE ========== */
 const D={
  name:"Hameesha Kumodhi Rajapura",first:"Kumodhi",
- headline:["Think.","Create.","Developer."],
+ headline:["Think.","Create.","Engineer."],
  hello:"Hi, I’m Kumodhi.",
  intro:"Computer Science undergraduate at UCSC, working across <mark>AI, ML</mark> and software engineering.",
  aboutLead:"I build intelligent software that ships.",
@@ -30,9 +31,9 @@ const IDS=["hero","about","skills","projects","experience","contact"],BG={or:"#F
 $("#nav").innerHTML=IDS.map(i=>`<a href="#${i}"><i><b>${i==="hero"?"Home":i[0].toUpperCase()+i.slice(1)}</b><b>${i==="hero"?"Home":i[0].toUpperCase()+i.slice(1)}</b></i></a>`).join("");
 let n=0;$("#big").setAttribute("aria-label",D.headline.join(" "));
 $("#big").innerHTML=D.headline.map(l=>`<span class="ln" aria-hidden="true">${[...l].map(c=>`<span class="ch" style="--i:${n++}">${c}</span>`).join("")}</span>`).join("");
-$("#intro").innerHTML=`<h1>${D.hello}</h1><p>${D.intro}</p>`;
+$("#intro").innerHTML=`<div class="tbar mono" aria-hidden="true"><i></i><i></i><i></i><span>kumodhi@ucsc: ~</span></div><div class="tbody"><h1>${D.hello}</h1><p>${D.intro}</p><div class="type mono" aria-hidden="true"><div><b>$</b> <span id="cmd">whoami</span><em></em></div><div id="res">AI Engineer &amp; Full-Stack Developer</div></div></div>`;
 $("#foot").innerHTML=`<a class="cue" href="#about" style="border:0;margin:0">Explore my world <span>↓</span></a><div class="mono"><a href="${D.github}">GitHub</a><a href="${D.linkedin}">LinkedIn</a><a href="mailto:${D.email}">Email</a></div>`;
-$("#ab").innerHTML=`<h2>About</h2><img class="me" src="photo.jpg" alt="${D.name}" onerror="this.remove()"><p class="lead">${D.aboutLead}</p>${D.about.map(p=>`<p>${p}</p>`).join("")}<ul class="facts">${D.facts.map(f=>`<li><span class="mono">${f[0]}</span><span>${f[1]}</span></li>`).join("")}</ul>`;
+$("#ab").innerHTML=`<div><h2>About</h2><p class="lead">${D.aboutLead}</p>${D.about.map(p=>`<p>${p}</p>`).join("")}</div><ul class="facts">${D.facts.map(f=>`<li><span class="mono">${f[0]}</span><span>${f[1]}</span></li>`).join("")}</ul>`;
 $("#sk").innerHTML=Object.entries(D.skills).map(([k,v])=>`<div><h3 class="mono">${k}</h3><ul>${v.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
 $("#pr").innerHTML=D.projects.map(p=>`<article class="card"><h3>${p[0]}</h3>${p[1]?`<span class="tag mono">${p[1]}</span>`:""}<p>${p[2]}</p><div class="st mono">${p[3].split(" · ").map(x=>`<span>${x}</span>`).join("")}</div></article>`).join("");
 $("#ex").innerHTML=D.experience.map(e=>`<li><span class="mono">${e[0]}</span><div><h3>${e[1]}, ${e[2]}</h3><p>${e[3]}</p></div></li>`).join("");
@@ -46,7 +47,7 @@ IDS.forEach(i=>io.observe($("#"+i)));
 /* slide transitions: side dots, hero slide-away, staggered slide-in */
 const dots=document.createElement("div");dots.id="dots";dots.setAttribute("aria-label","Slides");dots.innerHTML=IDS.map(i=>`<a href="#${i}" aria-label="${i==="hero"?"Home":i}"><span class="mono">${i==="hero"?"Home":i}</span></a>`).join("");document.body.appendChild(dots);
 const bigEl=$("#big"),introEl=$("#intro");
-addEventListener("scroll",()=>{const p=Math.min(1,scrollY/innerHeight);bigEl.style.transform=`translateY(-50%) translateX(${-p*90}px)`;bigEl.style.opacity=1-p*.9;introEl.style.opacity=1-p*1.3},{passive:true});
+addEventListener("scroll",()=>{if(innerWidth<=900){bigEl.style.opacity=introEl.style.opacity="";return}const p=Math.min(1,scrollY/innerHeight);bigEl.style.transform=`translateY(-50%) translateX(${-p*90}px)`;bigEl.style.opacity=1-p*.9;introEl.style.opacity=1-p*1.3},{passive:true});
 if(!reduce){const seen=new Set(),els=[];document.querySelectorAll("#ab>*,#sk>div,#pr>.card,#ex>li,#ct>*,section:not(#hero) h2").forEach(el=>{if(!seen.has(el)){seen.add(el);els.push(el)}});
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add("shown");rv.unobserve(el);setTimeout(()=>el.classList.remove("sl","shown"),1500)}}),{threshold:.15});
 els.forEach(el=>{el.classList.add("sl");el.style.setProperty("--d",Math.min([...el.parentNode.children].indexOf(el),6)*.08+"s");rv.observe(el)})}
@@ -71,40 +72,22 @@ document.documentElement.style.scrollSnapType="none";scrollTo({top:el.offsetTop,
 await new Promise(r=>setTimeout(r,220));
 items.forEach(x=>x.classList.add("shown"));setTimeout(()=>items.forEach(x=>x.classList.remove("sl","shown")),1700);
 await move("0%","-101%")}finally{w.style.visibility="hidden";w.getAnimations().forEach(n=>n.cancel());document.documentElement.style.scrollSnapType="";busy=false}});
-/* 3D chrome sculpture */
-try{
-const cv=$("#gl"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,60);C.position.z=9;
-/* studio reflections: dark room with orange, lime and white light strips */
-const ec=document.createElement("canvas");ec.width=1024;ec.height=512;const x=ec.getContext("2d");
-x.fillStyle="#05070f";x.fillRect(0,0,1024,512);
-const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,"rgba(255,52,2,.95)");g.addColorStop(.4,"rgba(255,52,2,0)");g.addColorStop(.65,"rgba(24,255,20,0)");g.addColorStop(1,"rgba(24,255,20,.9)");x.fillStyle=g;x.fillRect(0,0,1024,512);
-x.fillStyle="#fff";[[70,140,130,28],[360,190,220,14],[690,110,100,80],[880,250,150,16],[520,60,160,20]].forEach(r=>x.fillRect(r[0],r[1],r[2],r[3]));
-x.fillStyle="#18FF14";x.fillRect(240,330,320,14);x.fillRect(800,380,120,40);
-const es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(10,48,24),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(ec),side:THREE.BackSide})));
-const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(es,0,.1,100).texture;
-const chrome=new THREE.MeshStandardMaterial({color:0xc8cde0,metalness:1,roughness:.06,envMapIntensity:1.4});
-const dark=new THREE.MeshStandardMaterial({color:0x080B16,metalness:.7,roughness:.12,envMapIntensity:1.2});
-const lime=new THREE.MeshStandardMaterial({color:0x18FF14,emissive:0x18FF14,emissiveIntensity:.7,roughness:.3});
-const sc=new THREE.Group();S.add(sc);
-const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.1,.4,320,56,2,3),chrome);sc.add(knot);
-[[2.5,0],[3.1,1.1]].forEach((r,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r[0],.018,8,200),new THREE.MeshBasicMaterial({color:0x18FF14}));m.rotation.x=1.2+i*.5;m.rotation.y=r[1];sc.add(m)});
-const orbs=[],mats=[chrome,dark,lime];
-for(let i=0;i<12;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.14+(i%3)*.06,32,24),mats[i%3]);o.userData={a:i*.52,r:2.6+(i%4)*.25,sp:.25+(i%5)*.05,tl:i*.4,s:1};sc.add(o);orbs.push(o)}
-/* layout targets per section: x, y, scale */
-const T=[[-.7,0,.85],[3.4,-.2,.8],[4.8,2.1,.42],[4.4,2.2,.4],[4.3,0,.7],[3.6,.2,.9]];
-function tgt(i){const m=innerWidth<760;return m?(i===0?[0,1.6,.52]:[1.2,3.1,.26]):T[i]}
-function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}size();addEventListener("resize",size);
-let mx=0,my=0,hov=null,spin=0;const rc=new THREE.Raycaster(),v2=new THREE.Vector2(),tip=$("#tip");
-const over=e=>e.target.closest&&e.target.closest("nav,a,.card,.intro,.foot");
-function pick(e){v2.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);rc.setFromCamera(v2,C);const h=rc.intersectObjects(orbs.concat(knot),false)[0];return h?h.object:null}
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;hov=over(e)?null:pick(e);cv.parentNode.style.cursor=document.body.style.cursor=hov?"pointer":"";if(hov){tip.textContent=hov===knot?"Spin me":"Poke";tip.style.left=e.clientX+"px";tip.style.top=e.clientY+"px";tip.style.opacity=1}else tip.style.opacity=0});
-addEventListener("click",e=>{if(!over(e)&&pick(e))spin=.12});
-let t=0;const lp=(v,to,k)=>v+(to-v)*k;
-(function loop(){requestAnimationFrame(loop);t+=reduce?0:.01;spin*=.95;
-const q=tgt(cur),k=reduce?1:.06;sc.position.x=lp(sc.position.x,q[0],k);sc.position.y=lp(sc.position.y,q[1]+Math.sin(t)*.12,k);sc.scale.setScalar(lp(sc.scale.x,q[2],k));
-sc.rotation.y=lp(sc.rotation.y,mx*.5,.05);sc.rotation.x=lp(sc.rotation.x,my*.3,.05);
-knot.rotation.y=t*.45+scrollY*.002+spin*20;knot.rotation.x=t*.25;
-orbs.forEach(o=>{const u=o.userData,a=u.a+t*u.sp;o.position.set(Math.cos(a)*u.r,Math.sin(a*.7+u.tl)*1.3,Math.sin(a)*u.r*.6);o.scale.setScalar(lp(o.scale.x,hov===o?2:1,.15))});
-R.render(S,C)})();
-}catch(e){$("#gl")&&$("#gl").remove()}
+/* terminal typing */
+if(!reduce){const L=[["whoami","AI Engineer & Full-Stack Developer"],["cat stack.txt","Python · FastAPI · Next.js · LangChain"],["run flood_model.py","25 districts scored ✓"],["git status","open to internships"]];let k=0;const c=$("#cmd"),r=$("#res"),wait=ms=>new Promise(f=>setTimeout(f,ms));
+(async()=>{for(;;){await wait(2400);k=(k+1)%L.length;r.textContent="";c.textContent="";for(const ch of L[k][0]){c.textContent+=ch;await wait(65)}await wait(350);r.textContent=L[k][1]}})()}
+/* neural network behind the portrait: cursor connects, click fires signals */
+{const cv=$("#net"),x=cv.getContext("2d"),hero=$("#hero");let W,H,N=[],E=[],P=[],mx=-999,my=-999,on=true;
+function build(){W=hero.clientWidth;H=hero.clientHeight;const d=Math.min(devicePixelRatio,2);cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+const cols=W<900?5:11,rows=W<900?8:6;N=[];for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)N.push({bx:(i+.2+Math.random()*.6)*W/cols,by:(j+.2+Math.random()*.6)*H/rows,p:Math.random()*7,f:0,x:0,y:0});
+E=[];N.forEach((a,i)=>N.map((b,j)=>[Math.hypot(a.bx-b.bx,a.by-b.by),j]).sort((p,q)=>p[0]-q[0]).slice(1,4).forEach(([,j])=>{if(!E.some(e=>e[0]===j&&e[1]===i))E.push([i,j])}));P=[]}
+function fire(i,hops){N[i].f=1;const out=E.filter(e=>e.includes(i)).sort(()=>Math.random()-.5).slice(0,2);out.forEach(e=>{if(P.length<160)P.push({a:i,b:e[0]===i?e[1]:e[0],t:0,h:hops})})}
+function draw(t){x.clearRect(0,0,W,H);N.forEach(n=>{n.x=n.bx+Math.sin(t/1400+n.p)*9;n.y=n.by+Math.cos(t/1700+n.p)*9;n.f*=.95});
+x.lineWidth=1.2;x.strokeStyle="rgba(8,11,22,.28)";x.beginPath();E.forEach(([i,j])=>{x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y)});x.stroke();
+x.strokeStyle="#18FF14";N.forEach(n=>{const d=Math.hypot(n.x-mx,n.y-my);if(d<180){x.globalAlpha=1-d/180;x.beginPath();x.moveTo(mx,my);x.lineTo(n.x,n.y);x.stroke()}});x.globalAlpha=1;
+N.forEach(n=>{x.fillStyle=n.f>.15?"#18FF14":"#080B16";x.beginPath();x.arc(n.x,n.y,4+n.f*7,0,7);x.fill()});
+P=P.filter(p=>{p.t+=.035;const a=N[p.a],b=N[p.b];if(p.t>=1){if(p.h>0)fire(p.b,p.h-1);else N[p.b].f=1;return false}x.fillStyle="#18FF14";x.strokeStyle="#080B16";x.beginPath();x.arc(a.x+(b.x-a.x)*p.t,a.y+(b.y-a.y)*p.t,5,0,7);x.fill();x.stroke();return true})}
+build();addEventListener("resize",build);
+if(reduce)draw(0);else{new IntersectionObserver(e=>on=e[0].isIntersecting).observe(hero);(function loop(t){requestAnimationFrame(loop);if(on)draw(t||0)})();
+setInterval(()=>{if(on&&!document.hidden)fire(Math.random()*N.length|0,3)},900);
+hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener("pointerleave",()=>mx=my=-999);
+hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,.intro"))return;const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let b=0;N.forEach((n,i)=>{if(Math.hypot(n.x-px,n.y-py)<Math.hypot(N[b].x-px,N[b].y-py))b=i});fire(b,5)})}}
