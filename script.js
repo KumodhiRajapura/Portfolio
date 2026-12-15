@@ -27,7 +27,7 @@ const D={
 };
 /* ========== END OF YOUR DETAILS ========== */
 const $=s=>document.querySelector(s),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const IDS=["hero","about","skills","projects","experience","contact"],BG={or:"#FF3402",dk:"#080B16",li:"#18FF14"};
+const IDS=["hero","about","skills","projects","experience","contact"],BG={or:"#FF3402",dk:"#080B16"};
 $("#nav").innerHTML=IDS.map(i=>`<a href="#${i}"><i><b>${i==="hero"?"Home":i[0].toUpperCase()+i.slice(1)}</b><b>${i==="hero"?"Home":i[0].toUpperCase()+i.slice(1)}</b></i></a>`).join("");
 let n=0;$("#big").setAttribute("aria-label",D.headline.join(" "));
 $("#big").innerHTML=D.headline.map(l=>`<span class="ln" aria-hidden="true">${[...l].map(c=>`<span class="ch" style="--i:${n++}">${c}</span>`).join("")}</span>`).join("");
@@ -64,7 +64,7 @@ $("#copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await 
 /* wipe transition for in-page links */
 let busy=false;
 addEventListener("click",async e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||reduce||e.ctrlKey||e.metaKey||e.shiftKey)return;const id=a.getAttribute("href").slice(1),el=IDS.includes(id)&&$("#"+id);if(!el||!el.animate)return;e.preventDefault();if(busy)return;busy=true;
-const w=$("#wipe"),k=el.dataset.bg;w.textContent=title(id);w.style.background=k==="dk"?BG.li:BG.dk;w.style.color=k==="dk"?BG.dk:BG[k];w.style.visibility="visible";
+const w=$("#wipe"),k=el.dataset.bg;w.textContent=title(id);w.style.background=k==="dk"?BG.or:BG.dk;w.style.color=k==="dk"?BG.dk:BG.or;w.style.visibility="visible";
 const move=(from,to)=>w.animate([{transform:`translateY(${from})`},{transform:`translateY(${to})`}],{duration:450,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"}).finished;
 try{await move("101%","0%");
 const items=id==="hero"?[]:[...el.querySelectorAll("h2,#ab>*,#sk>div,#pr>.card,#ex>li,#ct>*")];items.forEach(x=>x.classList.add("sl"));
@@ -83,11 +83,21 @@ E=[];N.forEach((a,i)=>N.map((b,j)=>[Math.hypot(a.bx-b.bx,a.by-b.by),j]).sort((p,
 function fire(i,hops){N[i].f=1;const out=E.filter(e=>e.includes(i)).sort(()=>Math.random()-.5).slice(0,2);out.forEach(e=>{if(P.length<160)P.push({a:i,b:e[0]===i?e[1]:e[0],t:0,h:hops})})}
 function draw(t){x.clearRect(0,0,W,H);N.forEach(n=>{n.x=n.bx+Math.sin(t/1400+n.p)*9;n.y=n.by+Math.cos(t/1700+n.p)*9;n.f*=.95});
 x.lineWidth=1.2;x.strokeStyle="rgba(8,11,22,.28)";x.beginPath();E.forEach(([i,j])=>{x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y)});x.stroke();
-x.strokeStyle="#18FF14";N.forEach(n=>{const d=Math.hypot(n.x-mx,n.y-my);if(d<180){x.globalAlpha=1-d/180;x.beginPath();x.moveTo(mx,my);x.lineTo(n.x,n.y);x.stroke()}});x.globalAlpha=1;
-N.forEach(n=>{x.fillStyle=n.f>.15?"#18FF14":"#080B16";x.beginPath();x.arc(n.x,n.y,4+n.f*7,0,7);x.fill()});
-P=P.filter(p=>{p.t+=.035;const a=N[p.a],b=N[p.b];if(p.t>=1){if(p.h>0)fire(p.b,p.h-1);else N[p.b].f=1;return false}x.fillStyle="#18FF14";x.strokeStyle="#080B16";x.beginPath();x.arc(a.x+(b.x-a.x)*p.t,a.y+(b.y-a.y)*p.t,5,0,7);x.fill();x.stroke();return true})}
+x.strokeStyle="#FFFFFF";N.forEach(n=>{const d=Math.hypot(n.x-mx,n.y-my);if(d<180){x.globalAlpha=1-d/180;x.beginPath();x.moveTo(mx,my);x.lineTo(n.x,n.y);x.stroke()}});x.globalAlpha=1;
+N.forEach(n=>{x.fillStyle=n.f>.15?"#FFFFFF":"#080B16";x.beginPath();x.arc(n.x,n.y,4+n.f*7,0,7);x.fill()});
+P=P.filter(p=>{p.t+=.035;const a=N[p.a],b=N[p.b];if(p.t>=1){if(p.h>0)fire(p.b,p.h-1);else N[p.b].f=1;return false}x.fillStyle="#FFFFFF";x.strokeStyle="#080B16";x.beginPath();x.arc(a.x+(b.x-a.x)*p.t,a.y+(b.y-a.y)*p.t,5,0,7);x.fill();x.stroke();return true})}
 build();addEventListener("resize",build);
 if(reduce)draw(0);else{new IntersectionObserver(e=>on=e[0].isIntersecting).observe(hero);(function loop(t){requestAnimationFrame(loop);if(on)draw(t||0)})();
 setInterval(()=>{if(on&&!document.hidden)fire(Math.random()*N.length|0,3)},900);
 hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener("pointerleave",()=>mx=my=-999);
 hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,.intro"))return;const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let b=0;N.forEach((n,i)=>{if(Math.hypot(n.x-px,n.y-py)<Math.hypot(N[b].x-px,N[b].y-py))b=i});fire(b,5)})}}
+
+/* fit every section to the window (desktop): shrink content only if it would overflow */
+{const secs=[...document.querySelectorAll("main .s")];
+function fit(){secs.forEach(s=>{const c=s.querySelector(".in");c.style.zoom="";s.classList.remove("grow");
+if(innerWidth<=900)return;
+const cs=getComputedStyle(s),avail=innerHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),h=()=>c.getBoundingClientRect().height;
+if(h()<=avail)return;
+let lo=.5,hi=1;for(let i=0;i<7;i++){const m=(lo+hi)/2;c.style.zoom=m;if(h()<=avail)lo=m;else hi=m}
+c.style.zoom=lo;if(h()>avail+1){c.style.zoom="";s.classList.add("grow")}})}
+fit();addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit)}
