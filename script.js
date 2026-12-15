@@ -1,7 +1,6 @@
-/* ========== EDIT YOUR DETAILS HERE ========== */
 const D={
  name:"Hameesha Kumodhi Rajapura",first:"Kumodhi",
- headline:["Think.","Create.","Engineer."],
+ headline:["Think.","Create.","Developer."],
  hello:"Hi, I’m Kumodhi.",
  intro:"Computer Science undergraduate at UCSC, working across <mark>AI, ML</mark> and software engineering.",
  aboutLead:"I build intelligent software that ships.",
